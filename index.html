@@ -747,6 +747,21 @@
     .act-list li{grid-template-columns:1fr}
     .act-title,.act-meta,.act-tag.gold,.act-tag:not(.gold){grid-column:1;grid-row:auto;width:auto;justify-self:start}
   }
+
+  /* role titles: soft rounded labels, not gold squares */
+  .act-tag.gold, html[data-theme="light"] .act-tag.gold, html[data-theme="dark"] .act-tag.gold{
+    background:rgba(201,162,39,.16) !important;
+    color:#E3C08A !important;
+    border:1px solid rgba(201,162,39,.45) !important;
+    border-radius:999px !important;
+    font-weight:700 !important;font-size:.86rem;letter-spacing:.01em;text-transform:none;
+    padding:6px 16px !important;box-shadow:none !important;
+    width:auto !important;justify-self:center;white-space:nowrap;
+  }
+  .act-tag:not(.gold){
+    background:rgba(1,51,40,.55);color:#B9CFC2;border:1px solid rgba(11,90,68,.6);
+    border-radius:999px;font-weight:600;padding:6px 14px;width:auto !important;justify-self:center;white-space:nowrap;
+  }
 </style>
 </head>
 <body>
