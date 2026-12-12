@@ -574,6 +574,34 @@
   html[data-theme="dark"] .act-tag.gold{color:#E3C08A}
   html[data-theme="dark"] .lang .glyph{background:#013328;color:#F2F7EE}
   html[data-theme="light"] .lang .glyph{background:#013328;color:#F2F7EE}
+
+  /* light mode: only the writing/content cards turn light; page, nav and profile stay dark */
+  html[data-theme="light"]{
+    --bg:#020403; --surface:#141413; --surface-2:#1A2324;
+    --ink:#F3EDE2; --ink-soft:#B9CFC2; --ink-faint:#84A894;
+    --line:#1E332B; --green:#C9A227; --gold:#C9A227; --gold-soft:#0A2A20;
+    --chip-bg:#06231C; --shadow:0 16px 40px rgba(0,0,0,.6);
+  }
+  html[data-theme="light"] body{background:linear-gradient(160deg,#020403 0%,#141413 45%,#1A2324 80%,#013328 100%);background-attachment:fixed}
+  html[data-theme="light"] .topnav{background:rgba(2,4,3,.94);border-bottom:1px solid #1E332B}
+  html[data-theme="light"] .navlinks a{color:#DCE9DE}
+  html[data-theme="light"] .navlinks a:hover{background:#013328;color:#F2F7EE}
+  html[data-theme="light"] .navlinks a.nav-cta{background:#013328;color:#F2F7EE;border:1px solid #0B5A44}
+  html[data-theme="light"] .navlinks a.nav-cta:hover{background:#024636;color:#F7FBF3}
+  html[data-theme="light"] .brand-title.undergrad{background:#06231C;color:#A7D7C0;border-color:#013328}
+  html[data-theme="light"] .brand-title.prospective{background:#1A2324;color:#D8C58F;border-color:#4A3B22}
+  html[data-theme="light"] .card, html[data-theme="light"] .stats{
+    --surface:#FFFDF7; --surface-2:#EFE7D3;
+    --ink:#1A2324; --ink-soft:#3D4A42; --ink-faint:#6B7A6E;
+    --line:#D8CFBB; --green:#013328; --gold:#8A6D1F; --gold-soft:#F3E3C2;
+    --chip-bg:#DCE9DF;
+    background:#FFFDF7;color:#1A2324;border:1px solid #D8CFBB;
+  }
+  html[data-theme="light"] .card h2{color:#013328}
+  html[data-theme="light"] .kicker{color:#0B5A44}
+  html[data-theme="light"] .pill.now, html[data-theme="light"] .lead-when .now,
+  html[data-theme="light"] .act-tag.gold{color:#065F46}
+  html[data-theme="light"] .lang .glyph{background:#013328;color:#F2F7EE}
 </style>
 </head>
 <body>
