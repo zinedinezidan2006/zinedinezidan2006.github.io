@@ -504,6 +504,14 @@
     .topnav-inner{flex-wrap:wrap}
     .navlinks{order:3;width:100%;flex-wrap:wrap}
   }
+
+  /* left bio card, reference layout */
+  .rail .role{margin-top:12px;font-size:1.02rem;line-height:1.55;color:#e2edf7}
+  .profile-location{text-align:center;color:#b9cbdd;font-size:.94rem;line-height:1.6;margin-top:18px}
+  .profile-email{text-align:center;margin-top:12px;font-size:.94rem}
+  .profile-email a{color:#dbeafe;text-decoration:none;font-weight:600;word-break:break-all}
+  .profile-email a:hover{text-decoration:underline}
+  .rail .contact-pills{margin-top:24px}
 </style>
 </head>
 <body>
@@ -547,35 +555,9 @@
       <span class="profile-badge"><span class="pb-check" aria-hidden="true">&#10003;</span> Prospective MS Student</span>
     </div>
     <h1>Zinedine Zidan</h1>
-    <p class="role">Undergraduate Student at<br><strong>Sher-e-Bangla Agricultural University</strong><br>Dhaka, Bangladesh</p>
-
-    <div class="rail-badges">
-      <span class="rail-badge"><span class="dot"></span> Currently Enrolled — SAU</span>
-      <span class="rail-badge"><span class="dot gold"></span> SSC &amp; HSC — GPA 5.00</span>
-    </div>
-
-    <hr>
-
-    <div class="rail-facts">
-      <div class="rail-fact">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
-        <div><b>University</b>Sher-e-Bangla Agricultural University, Dhaka</div>
-      </div>
-      <div class="rail-fact">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div><b>Based in</b>Dhaka, Bangladesh</div>
-      </div>
-      <div class="rail-fact">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        <div><b>Email</b><a href="mailto:zinedinezidan2006prof@gmail.com">zinedinezidan2006prof@gmail.com</a></div>
-      </div>
-      <div class="rail-fact">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <div><b>Club Leadership</b>9 SAU organisations · 4 college clubs<br>Also: IAAS · AgriRovers</div>
-      </div>
-    </div>
-
-
+    <p class="role">Undergraduate Student at Sher-e-Bangla Agricultural University</p>
+    <p class="profile-location"><span aria-hidden="true">📍</span> Sher-e-Bangla Agricultural University, Dhaka-1207, Bangladesh</p>
+    <p class="profile-email"><span aria-hidden="true">✉️</span> <a href="mailto:zinedinezidan2006prof@gmail.com">zinedinezidan2006prof@gmail.com</a></p>
     <div class="contact-pills" aria-label="Contact links">
       <a class="contact-pill" href="mailto:zinedinezidan2006prof@gmail.com">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -586,14 +568,6 @@
       <a class="contact-pill" href="https://www.linkedin.com/in/zinedine-zidan-69b4b73b0/?trk=public-profile-join-page" target="_blank" rel="noopener">
         <span class="li-glyph" aria-hidden="true">in</span>
         LinkedIn</a>
-    </div>
-    <div class="rail-actions">
-      <a class="btn btn-gold" href="mailto:zinedinezidan2006prof@gmail.com">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Send an Email
-      </a>
-      <button class="btn btn-ghost" type="button" id="copyEmailBtn">Copy Email Address</button>
-      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
     </div>
   </aside>
 
