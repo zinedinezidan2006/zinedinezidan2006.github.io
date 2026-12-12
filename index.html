@@ -488,6 +488,22 @@
     .topnav-inner{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
     .navlinks{order:3;width:100%}
   }
+
+  /* nav one-row fit, tighter */
+  .topnav-inner{max-width:1280px;padding:0 16px;gap:6px}
+  .navlinks{flex-wrap:nowrap;gap:0}
+  .navlinks a{padding:8px 8px;font-size:.8rem;white-space:nowrap}
+  .navlinks a.nav-cta{margin-left:6px;padding:8px 12px}
+  .theme-toggle{margin-left:6px;padding:8px 11px;font-size:.8rem}
+  .brand-wrap{gap:9px}
+  .nav-avatar{width:38px;height:38px;border-radius:10px}
+  .brand-title{font-size:.55rem;padding:2px 7px;letter-spacing:.05em}
+  .profile-badges{gap:5px}
+  .profile-badge{font-size:.68rem;padding:5px 8px;gap:5px}
+  @media (max-width:900px){
+    .topnav-inner{flex-wrap:wrap}
+    .navlinks{order:3;width:100%;flex-wrap:wrap}
+  }
 </style>
 </head>
 <body>
@@ -508,7 +524,7 @@
       <a href="#about">About</a>
       <a href="#education">Education</a>
       <a href="#leadership">Leadership</a>
-      <a href="#activities">Workshops &amp; Events</a>
+      <a href="#activities">Workshops</a>
       <a href="#languages">Languages</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </div>
