@@ -602,6 +602,42 @@
   html[data-theme="light"] .pill.now, html[data-theme="light"] .lead-when .now,
   html[data-theme="light"] .act-tag.gold{color:#065F46}
   html[data-theme="light"] .lang .glyph{background:#013328;color:#F2F7EE}
+
+  /* light mode corrected: everything turns light EXCEPT the writing/content cards, which stay dark */
+  html[data-theme="light"]{
+    --bg:#EEF3EE; --surface:#FFFDF7; --surface-2:#DDE9DF;
+    --ink:#1A2324; --ink-soft:#33544A; --ink-faint:#6B8A7A;
+    --line:#BFD3C6; --green:#013328; --gold:#8A6D1F; --gold-soft:#D9EAD9;
+    --chip-bg:#D7EADF; --shadow:0 12px 30px rgba(1,51,40,.14);
+  }
+  html[data-theme="light"] body{background:linear-gradient(160deg,#EEF3EE 0%,#E2EDE3 55%,#D7EADF 100%);background-attachment:fixed}
+  html[data-theme="light"] .topnav{background:rgba(247,250,246,.94);border-bottom:1px solid #BFD3C6}
+  html[data-theme="light"] .navlinks a{color:#33544A}
+  html[data-theme="light"] .navlinks a:hover{background:#013328;color:#F2F7EE}
+  html[data-theme="light"] .navlinks a.nav-cta{background:#013328;color:#F2F7EE;border:1px solid #0B5A44}
+  html[data-theme="light"] .brand-title.undergrad{background:#D7EADF;color:#013328;border-color:#BFD3C6}
+  html[data-theme="light"] .brand-title.prospective{background:#F3E3C2;color:#6B5210;border-color:#DFCDB2}
+  html[data-theme="light"] .rail{background:linear-gradient(165deg,#FFFDF7 0%,#E7F0E4 55%,#CFE6D6 100%);border:1px solid #BFD3C6;color:#1A2324}
+  html[data-theme="light"] .rail h1{color:#10201B}
+  html[data-theme="light"] .rail .role{color:#24443A}
+  html[data-theme="light"] .profile-location{color:#33544A}
+  html[data-theme="light"] .profile-email a{color:#013328}
+  html[data-theme="light"] .profile-badge{background:rgba(255,255,255,.65);border:1px solid #A9C6B4;color:#17352B}
+  html[data-theme="light"] .contact-pill{background:rgba(255,255,255,.65);border:1px solid #A9C6B4;color:#17352B}
+  html[data-theme="light"] .contact-pill:hover{background:#013328;color:#F2F7EE}
+  html[data-theme="light"] .card, html[data-theme="light"] .stats{
+    --surface:#141413; --surface-2:#1A2324;
+    --ink:#F3EDE2; --ink-soft:#B9CFC2; --ink-faint:#84A894;
+    --line:#1E332B; --green:#C9A227; --gold:#C9A227; --gold-soft:#0A2A20;
+    --chip-bg:#06231C;
+    background:linear-gradient(165deg,#141413,#0C1A16);color:#F3EDE2;border:1px solid #1E332B;
+  }
+  html[data-theme="light"] .card h2{color:#E3C08A}
+  html[data-theme="light"] .kicker{color:#8FC1A9}
+  html[data-theme="light"] .pill.now, html[data-theme="light"] .lead-when .now,
+  html[data-theme="light"] .act-tag.gold{color:#E3C08A}
+  html[data-theme="light"] .lang .glyph{background:#013328;color:#F2F7EE}
+  html[data-theme="light"] footer{color:#33544A}
 </style>
 </head>
 <body>
