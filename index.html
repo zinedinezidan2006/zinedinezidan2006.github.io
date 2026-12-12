@@ -474,6 +474,20 @@
     .rail h1{font-size:2rem}
     .nav-avatar{width:38px;height:38px}
   }
+
+  /* nav fit + badge row fix */
+  .profile-badges{flex-wrap:nowrap;gap:6px}
+  .profile-badge{font-size:.72rem;padding:6px 10px;white-space:nowrap}
+  @media (max-width:1150px){
+    .navlinks a{padding:8px 8px;font-size:.8rem}
+    .navlinks a.nav-cta{margin-left:4px;padding:8px 11px}
+    .theme-toggle{margin-left:6px;padding:8px 11px;font-size:.8rem}
+    .brand-title{font-size:.58rem;padding:2px 7px}
+  }
+  @media (max-width:900px){
+    .topnav-inner{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+    .navlinks{order:3;width:100%}
+  }
 </style>
 </head>
 <body>
