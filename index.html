@@ -512,6 +512,24 @@
   .profile-email a{color:#dbeafe;text-decoration:none;font-weight:600;word-break:break-all}
   .profile-email a:hover{text-decoration:underline}
   .rail .contact-pills{margin-top:24px}
+
+  /* concise left intro card, reference proportions */
+  .layout{grid-template-columns:330px 1fr;padding-top:22px}
+  .rail{top:96px;padding:22px 22px 20px;border-radius:24px}
+  .portrait-wrap{width:178px;height:178px;border-radius:24px;margin:0 auto}
+  .portrait-wrap img{border-radius:21px}
+  .profile-badges{margin:14px 0 10px}
+  .profile-badge{font-size:.66rem;padding:5px 8px}
+  .rail h1{font-size:1.95rem;line-height:1.15}
+  .rail .role{margin-top:8px;font-size:.93rem;line-height:1.45}
+  .profile-location{margin-top:12px;font-size:.86rem;line-height:1.5}
+  .profile-email{margin-top:8px;font-size:.86rem}
+  .rail .contact-pills{margin-top:16px;gap:7px}
+  .contact-pill{font-size:.8rem;padding:7px 13px;gap:6px}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .rail{position:static}
+  }
 </style>
 </head>
 <body>
