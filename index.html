@@ -957,6 +957,36 @@
   .pb-dot{background:#4ADE80 !important;box-shadow:0 0 8px rgba(74,222,128,.9)}
   .pb-check{background:#22C55E !important;color:#052E16 !important;box-shadow:0 0 8px rgba(74,222,128,.8)}
   @keyframes badgeGlow{0%,100%{box-shadow:0 0 8px rgba(74,222,128,.45),0 0 18px rgba(34,197,94,.28),inset 0 0 8px rgba(74,222,128,.15)}50%{box-shadow:0 0 14px rgba(74,222,128,.9),0 0 30px rgba(34,197,94,.55),inset 0 0 10px rgba(74,222,128,.3)}}
+
+  /* mobile-only optimization (PC unchanged) */
+  @media (max-width:760px){
+    html,body{overflow-x:hidden !important}
+    .topnav-inner{padding:8px 12px !important;gap:8px !important}
+    .brand-titles{display:none !important}
+    .navlinks{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+    .navlinks::-webkit-scrollbar{display:none}
+    .navlinks a{flex:none !important;font-size:.68rem !important;padding:7px 9px !important}
+    .layout{grid-template-columns:1fr !important;padding:16px 12px 44px !important;gap:18px !important}
+    .rail{position:static !important;padding:20px 16px 18px !important}
+    .portrait-wrap{width:168px !important;height:210px !important}
+    .profile-badges{flex-wrap:wrap !important}
+    .profile-badge{font-size:.58rem !important;padding:4px 8px !important}
+    .rail h1{font-size:1.6rem !important}
+    .rail .role{font-size:.9rem !important}
+    .profile-email{font-size:.8rem !important;word-break:break-all}
+    .contact-pills{flex-wrap:wrap !important;justify-content:center !important}
+    .content{gap:18px !important;min-width:0 !important}
+    .card{padding:20px 16px !important;border-radius:14px !important}
+    .card:hover{transform:none !important}
+    .card h2{font-size:1.4rem !important;line-height:1.25 !important}
+    .card p{font-size:.94rem !important;line-height:1.65 !important}
+    .stats{grid-template-columns:repeat(2,1fr) !important}
+    .gallery-grid{grid-template-columns:1fr !important}
+    .gallery-item img{width:100% !important;height:auto !important}
+    .act-list li{grid-template-columns:1fr !important;row-gap:6px !important}
+    .lead-item{grid-template-columns:1fr !important}
+    img{max-width:100% !important}
+  }
 </style>
 </head>
 <body>
