@@ -1006,6 +1006,9 @@
 
   .album-btn{background:rgba(107,76,154,.25);border:1px solid #6B4C9A;color:#C9B8E4;border-radius:999px;padding:.28rem .7rem;font-weight:800;cursor:pointer;font-size:.82rem}
   .album-btn:hover{background:#6B4C9A;color:#fff}
+
+  .album-btn{background:transparent !important;border:0 !important;padding:0 .15rem !important;font-size:1rem;line-height:1;vertical-align:middle;cursor:pointer}
+  .album-btn:hover{transform:scale(1.2)}
 </style>
 </head>
 <body>
@@ -1947,14 +1950,14 @@
   document.querySelectorAll('.act-list li').forEach(function(li){
     var t=li.querySelector('.act-title'); if(!t) return;
     var album=map[t.textContent.trim()]; if(!album) return;
-    var b=document.createElement('button');b.className='album-btn';b.textContent='📷 Photos';
+    var b=document.createElement('button');b.className='album-btn';b.textContent='📷';
     b.title='View photos of this event';
     b.onclick=function(){
       var g=document.querySelector('.event-gallery');
       if(g) g.scrollIntoView({behavior:'smooth',block:'start'});
       setTimeout(function(){ if(window.__openAlbum&&window.__openAlbum[album]) window.__openAlbum[album](); },450);
     };
-    li.appendChild(b);
+    t.after(b);
   });
 })();
 </script>
