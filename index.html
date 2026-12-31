@@ -2007,7 +2007,7 @@
 <script>
 (function(){
   // typing
-  var phrases=['Crop Science','Climate-Smart Agriculture','Plant Pathology','Agripreneurship'];
+  var phrases=['Crop Science','Climate-Smart Agriculture','Agripreneurship','Agricultural Botany','Agricultural Chemistry','Agricultural Extension & Information System','Agroforestry & Environmental Science','Agricultural Engineering','Agronomy','Biochemistry & Molecular Biology','Biotechnology','Entomology','Genetics & Plant Breeding','Horticulture','Language','Plant Pathology','Soil Science'];
   var el=document.getElementById('typingText'),pi=0,ci=0,del=false,pause=0;
   setInterval(function(){if(!el)return;if(pause>0){pause--;return;}var w=phrases[pi];ci+=del?-1:1;el.textContent=w.slice(0,Math.max(0,ci));if(!del&&ci===w.length){del=true;pause=18;}else if(del&&ci<=0){del=false;ci=0;pi=(pi+1)%phrases.length;pause=4;}},75);
   // counters
