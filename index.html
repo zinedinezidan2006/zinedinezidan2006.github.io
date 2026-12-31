@@ -1026,6 +1026,18 @@
   .topnav a{position:relative}
   .topnav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#B79CED;transition:width .3s ease}
   .topnav a:hover::after{width:100%}
+
+  /* recommended effects pack */
+  .typing-box{margin:10px 0 4px;text-align:center}
+  .typing-label{font-size:10px;font-weight:800;letter-spacing:.18em;color:#B79CED}
+  .typing-line{font-size:15px;font-weight:700;color:#F1EEF8;min-height:22px}
+  .typing-caret{color:#4ADE80;animation:caretBlink .8s steps(1) infinite}
+  @keyframes caretBlink{50%{opacity:0}}
+  #scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#EC4899,#7C3AED);z-index:9999}
+  #backTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid #6B4C9A;background:#2A1B45;color:#fff;font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:9998}
+  #backTop.show{opacity:1;pointer-events:auto}
+  .topnav a.spy-active{color:#D9C8FF}
+  .topnav a.spy-active::after{width:100%}
 </style>
 </head>
 <body>
@@ -1071,6 +1083,7 @@
     <h1>Zinedine Zidan</h1>
     <p class="role"><strong>Undergraduate Student, Faculty of Agriculture</strong><br><span class="role-uni">Sher-e-Bangla Agricultural University</span></p>
     <p class="profile-location"><span aria-hidden="true">📍</span> Sher-e-Bangla Agricultural University, Dhaka-1207, Bangladesh</p>
+    <div class="typing-box"><div class="typing-label">EXPLORING</div><div class="typing-line"><span id="typingText"></span><span class="typing-caret" aria-hidden="true">|</span></div></div>
     <p class="profile-email"><span aria-hidden="true">✉️</span> <a href="mailto:zinedinezidan2006prof@gmail.com">zinedinezidan2006prof@gmail.com</a></p>
     <div class="contact-pills" aria-label="Contact links">
       <a class="contact-pill" href="mailto:zinedinezidan2006prof@gmail.com">
@@ -1987,6 +2000,34 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
     els.forEach(function(el){io.observe(el);});
   }else{els.forEach(function(el){el.classList.add('in');});}
+})();
+</script>
+
+<script>
+(function(){
+  // typing
+  var phrases=['Crop Science','Climate-Smart Agriculture','Plant Pathology','Agripreneurship'];
+  var el=document.getElementById('typingText'),pi=0,ci=0,del=false,pause=0;
+  setInterval(function(){if(!el)return;if(pause>0){pause--;return;}var w=phrases[pi];ci+=del?-1:1;el.textContent=w.slice(0,Math.max(0,ci));if(!del&&ci===w.length){del=true;pause=18;}else if(del&&ci<=0){del=false;ci=0;pi=(pi+1)%phrases.length;pause=4;}},75);
+  // counters
+  var nums=document.querySelectorAll('.stats .num');
+  function count(){nums.forEach(function(n){var target=parseFloat(n.textContent),dec=n.textContent.indexOf('.')>-1,t0=Date.now();var iv=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/1100);n.textContent=dec?(target*k).toFixed(2):Math.round(target*k);if(k===1)clearInterval(iv);},30);});}
+  if(nums.length){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count();io.disconnect();}});},{threshold:.3});io.observe(nums[0]);}else count();}
+  // progress + back to top
+  var bar=document.createElement('div');bar.id='scrollProgress';document.body.appendChild(bar);
+  var btn=document.createElement('button');btn.id='backTop';btn.textContent='\u2191';btn.setAttribute('aria-label','Back to top');document.body.appendChild(btn);
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  // scrollspy
+  var links={};document.querySelectorAll('.topnav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var secs=Object.keys(links).map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    btn.classList.toggle('show',h.scrollTop>500);
+    var cur=null;secs.forEach(function(sec){if(sec.getBoundingClientRect().top<=140)cur=sec.id;});
+    Object.keys(links).forEach(function(id){links[id].classList.toggle('spy-active',id===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
