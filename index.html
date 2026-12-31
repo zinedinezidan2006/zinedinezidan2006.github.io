@@ -1015,6 +1015,17 @@
 
   .album-btn{transform:none !important;transition:none !important}
   .album-btn:hover{transform:none !important;opacity:1}
+
+  /* subtle animations */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .album-card,.lead-item{transition:transform .25s ease,box-shadow .25s ease}
+  .album-card:hover,.lead-item:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  @keyframes modalFade{from{opacity:0}to{opacity:1}}
+  .album-modal.open{animation:modalFade .4s ease both}
+  .topnav a{position:relative}
+  .topnav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:#B79CED;transition:width .3s ease}
+  .topnav a:hover::after{width:100%}
 </style>
 </head>
 <body>
@@ -1965,6 +1976,17 @@
     };
     t.appendChild(b);
   });
+})();
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.content .card,.content .stats');
+  els.forEach(function(el){el.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
 })();
 </script>
 </body>
