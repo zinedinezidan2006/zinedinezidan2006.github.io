@@ -1012,6 +1012,9 @@
 
   .album-btn{display:inline-flex;vertical-align:-3px;margin-left:.3rem;opacity:.85}
   .album-btn:hover{opacity:1;transform:scale(1.12)}
+
+  .album-btn{transform:none !important;transition:none !important}
+  .album-btn:hover{transform:none !important;opacity:1}
 </style>
 </head>
 <body>
@@ -1960,7 +1963,7 @@
       if(g) g.scrollIntoView({behavior:'smooth',block:'start'});
       setTimeout(function(){ if(window.__openAlbum&&window.__openAlbum[album]) window.__openAlbum[album](); },450);
     };
-    t.after(b);
+    t.appendChild(b);
   });
 })();
 </script>
