@@ -990,6 +990,19 @@
 
   .rail .role strong{color:#EDE6F8;font-weight:700}
   .role-uni{color:#A99BC4;font-size:.92em}
+
+  /* event albums */
+  .album-card{position:relative;cursor:pointer}
+  .album-card img{height:210px}
+  .album-count{position:absolute;top:.7rem;right:.7rem;background:rgba(16,12,24,.78);color:#fff;padding:.25rem .65rem;border-radius:999px;font-size:.8rem;font-weight:700;backdrop-filter:blur(4px)}
+  .album-open{color:#B79CED;font-weight:700;font-size:.88rem}
+  .album-modal{position:fixed;inset:0;z-index:999;background:rgba(10,7,18,.92);display:none;overflow-y:auto;padding:1.2rem}
+  .album-modal.open{display:block}
+  .album-modal-head{max-width:1100px;margin:0 auto 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff}
+  .album-modal-head h3{margin:0;font-size:1.3rem}
+  .album-close{background:#6B4C9A;color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font-weight:800;cursor:pointer}
+  .album-photos{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .album-photos img{width:100%;height:260px;object-fit:cover;border-radius:14px;display:block}
 </style>
 </head>
 <body>
@@ -1878,5 +1891,40 @@
   })();
 </script>
 
+
+<script>
+(function(){
+  var grid=document.querySelector('.gallery-grid'); if(!grid) return;
+  var items=[].slice.call(grid.querySelectorAll('.gallery-item'));
+  var albums={},order=[];
+  items.forEach(function(it){
+    var title=it.querySelector('.gallery-title').textContent.trim();
+    if(!albums[title]){albums[title]={title:title,meta:it.querySelector('.gallery-meta').textContent.trim(),date:it.querySelector('.act-tag').textContent.trim(),photos:[]};order.push(title);}
+    albums[title].photos.push(it.querySelector('img').src);
+  });
+  grid.innerHTML='';
+  var modal=document.createElement('div');modal.className='album-modal';
+  modal.innerHTML='<div class="album-modal-head"><h3></h3><button class="album-close">✕ Close</button></div><div class="album-photos"></div>';
+  document.body.appendChild(modal);
+  modal.querySelector('.album-close').onclick=function(){modal.classList.remove('open');document.body.style.overflow='';};
+  modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');document.body.style.overflow='';}});
+  order.forEach(function(title){
+    var a=albums[title];
+    var card=document.createElement('figure');card.className='gallery-item album-card';
+    card.innerHTML='<img loading="lazy" alt=""><span class="album-count">📷 '+a.photos.length+'</span><figcaption><span class="gallery-title"></span><span class="gallery-meta"></span><span class="act-tag"></span><span class="album-open">Click to view photos →</span></figcaption>';
+    card.querySelector('img').src=a.photos[0];card.querySelector('img').alt=title;
+    card.querySelector('.gallery-title').textContent=title;
+    card.querySelector('.gallery-meta').textContent=a.meta;
+    card.querySelector('.act-tag').textContent=a.date;
+    card.onclick=function(){
+      modal.querySelector('h3').textContent=title+' · '+a.date;
+      var box=modal.querySelector('.album-photos');box.innerHTML='';
+      a.photos.forEach(function(src){var im=document.createElement('img');im.src=src;im.alt=title;box.appendChild(im);});
+      modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;
+    };
+    grid.appendChild(card);
+  });
+})();
+</script>
 </body>
 </html>
