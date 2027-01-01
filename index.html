@@ -2057,7 +2057,7 @@
     if(!albums[title]){albums[title]={title:title,meta:it.querySelector('.gallery-meta').textContent.trim(),date:it.querySelector('.act-tag').textContent.trim(),photos:[]};order.push(title);}
     albums[title].photos.push(it.querySelector('img').src);
   });
-  grid.innerHTML='';
+  window.__albumPhotos=albums;grid.innerHTML='';
   var modal=document.createElement('div');modal.className='album-modal';
   modal.innerHTML='<div class="album-modal-head"><h3></h3><button class="album-close">✕ Close</button></div><div class="album-photos"></div>';
   document.body.appendChild(modal);
@@ -2158,12 +2158,12 @@
     b.title='View photos';
     b.onclick=(function(clubName){return function(){
       var order={"BAF Shaheen College Information Technology Club":0,"BAF Shaheen College Cultural Club":1,"BAF Shaheen College Debating Club":2,"BAF Shaheen College Language Club":3,"BAF Shaheen College Arts Club":4,"BAF Shaheen College Green Thumb Club":5,"BAF Shaheen College Business Club":6};
-      var items=[].filter.call(document.querySelectorAll('.gallery-item'),function(it){var t=it.querySelector('.gallery-title');return t&&t.textContent.trim()==='Clubbing Memories';});
-      var item=items[order[clubName]]; if(!item) return;
+      var photos=(window.__albumPhotos&&window.__albumPhotos['Clubbing Memories'])?window.__albumPhotos['Clubbing Memories'].photos:[];
+      var src=photos[order[clubName]]; if(!src) return;
       var modal=document.querySelector('.album-modal'); if(!modal) return;
       modal.querySelector('h3').textContent=clubName;
       var box=modal.querySelector('.album-photos'); box.innerHTML='';
-      var img=item.querySelector('img').cloneNode(); box.appendChild(img);
+      var img=document.createElement('img');img.src=src;img.alt=clubName;box.appendChild(img);
       modal.classList.add('open'); document.body.style.overflow='hidden';
     };})(name);
     h.appendChild(b);
